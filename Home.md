@@ -13,3 +13,4 @@ We are grouping all available extensions on a dedicated repository, which contai
 
 We are working to build a complete alf.io REST API. This will come with v2.0 and will let you define your own front-end, for both public-facing and backoffice sections
 
+[-> REST API v1 docs](https://github.com/alfio-event/alf.io/wiki/REST-API-v1)
