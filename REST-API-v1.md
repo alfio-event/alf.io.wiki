@@ -149,7 +149,7 @@ You can create an API Key from your Alf.io instance (1.16+)
 | tickets.currency  | ISO 4217 currency code (e.g. CHF, EUR, USD)  | if freeOfCharge is false |
 | tickets.taxPercentage  | VAT/GST percentage  | if freeOfCharge is false |
 | tickets.taxIncludedInPrice  | Whether the prices are already VAT/GST inclusive  | if freeOfCharge is false |
-| tickets.paymentMethods  | Allowed [Payment methods](https://github.com/alfio-event/alf.io/blob/b87762491fcd9c96795170cf028fab899b67953a/src/main/java/alfio/model/transaction/PaymentProxy.java#L26)  | if freeOfCharge is false |
+| tickets.paymentMethods  | Allowed [Payment methods](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/transaction/PaymentProxy.java#L26)  | if freeOfCharge is false |
 | tickets.categories  | Available ticket categories | * |
 | tickets.categories[n].name  | Name | * |
 | tickets.categories[n].description  | i18n Localized descriptions |  |
