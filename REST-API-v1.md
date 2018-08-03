@@ -4,6 +4,8 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 
 * [Authentication](#authentication)
 * [Create Event](#create-event)
+* [JSON Reference](#json-reference)
+
 * [Credits](#credits)
 
 
@@ -81,7 +83,7 @@ You can create an API Key from your Alf.io instance (1.16+)
     }]
 }
 ```
-### Params
+## JSON Reference
 
 | Name  | Description  | Mandatory  | Default Value  |
 |---|---|---|---|
