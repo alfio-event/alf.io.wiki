@@ -133,6 +133,34 @@ You can create an API Key from your Alf.io instance (1.16+)
 | timezone  | time zone identifier (e.g. Europe/Zurich)  | *  |   |
 | startDate  | start date/time, format: YYYY-MM-DDTHH:mm:SS  | *  |   |
 | endDate  | start date/time, format: YYYY-MM-DDTHH:mm:SS  | *  |   |
+| websiteUrl  | The URL of the event website (can be a dedicated page, or a generic website)  | *  |   |
+| termsAndConditionsUrl  | T&C URL  | *  |   |
+| privacyPolicyUrl  | Privacy Policy URL  |   |   |
+| imageUrl  | URL for retrieving the Event Logo. Must be accessible from alf.io's server  | *  |   |
+| tickets  | ticket categories definition  | *  |   |
+| tickets.freeOfCharge  | whether or not the event is free of charge  | *  |   |
+| tickets.max  | the maximum allowed seats  | *  |   |
+| tickets.currency  | ISO 4217 currency code (e.g. CHF, EUR, USD)  | if freeOfCharge is false |   |
+| tickets.taxPercentage  | VAT/GST percentage  | if freeOfCharge is false |   |
+| tickets.taxIncludedInPrice  | Whether the prices are already VAT/GST inclusive  | if freeOfCharge is false |   |
+| tickets.paymentMethods  | Allowed [Payment methods](https://github.com/alfio-event/alf.io/blob/b87762491fcd9c96795170cf028fab899b67953a/src/main/java/alfio/model/transaction/PaymentProxy.java#L26)  | if freeOfCharge is false |   |
+| tickets.categories  | Available ticket categories | * |   |
+| tickets.categories[n].name  | Name | * |   |
+| tickets.categories[n].description  | i18n Localized descriptions |  |   |
+| tickets.categories[n].maxTickets  | Maximum tickets to allocate for this category |  | all available |
+| tickets.categories[n].accessRestricted  | Make the category private and generate unique access codes for it. Requires maxTickets > 0 |  | false |
+| tickets.categories[n].price  | Ticket price for this category | if tickets.freeOfCharge is false | |
+| tickets.categories[n].startSellingDate  | Start Selling Date/Time | * | |
+| tickets.categories[n].endSellingDate  | End Selling Date/Time | * | |
+| tickets.categories[n].groupLink  | Tickets for this category can only be assigned to people in the given Group |  | |
+| tickets.categories[n].groupLink.groupId  | Group ID | * | |
+| tickets.categories[n].groupLink.type  | [Link type](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/group/LinkedGroup.java#L26) | * | |
+| tickets.categories[n].groupLink.matchType  | [Matching type](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/group/LinkedGroup.java#L30) | * | |
+| tickets.categories[n].groupLink.maxAllocation  | max tickets allowed per match | if matchType is "LIMITED_QUANTITY" | |
+| extensionSettings  | settings for extensions |  | |
+| extensionSettings.extensionId  | the id as defined in the [Repository](https://github.com/alfio-event/alf.io-extensions) | * | |
+| extensionSettings.key  | extension setting key | * | |
+| extensionSettings.value  | extension setting value | * | |
 
 ## Credits
 
