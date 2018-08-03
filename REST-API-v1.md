@@ -160,8 +160,8 @@ You can create an API Key from your Alf.io instance (1.16+)
 | tickets.categories[n].endSellingDate  | End Selling Date/Time | * |
 | tickets.categories[n].groupLink  | Tickets for this category can only be assigned to people in the given Group |  |
 | tickets.categories[n].groupLink.groupId  | Group ID | * |
-| tickets.categories[n].groupLink.type  | [Link type](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/group/LinkedGroup.java#L26) | * |
-| tickets.categories[n].groupLink.matchType  | [Matching type](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/group/LinkedGroup.java#L30) | * |
+| tickets.categories[n].groupLink.type  | [Link type](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/group/LinkedGroup.java#L29) | * |
+| tickets.categories[n].groupLink.matchType  | [Matching type](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/group/LinkedGroup.java#L44) | * |
 | tickets.categories[n].groupLink.maxAllocation  | max tickets allowed per match | if matchType is "LIMITED_QUANTITY" |
 | extensionSettings  | settings for extensions |  |
 | extensionSettings.extensionId  | the id as defined in the [Repository](https://github.com/alfio-event/alf.io-extensions) | * |
