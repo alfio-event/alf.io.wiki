@@ -166,6 +166,6 @@ You can create an API Key from your Alf.io instance (1.16+)
 
 We would like to thank 
 
-[![Amici del Ticino](https://www.amicidelticino.ch/assets/adt/images/amicidelticino-logo.png)](https://amicidelticino.ch)
+[<img src="https://www.amicidelticino.ch/assets/adt/images/amicidelticino-logo.png" style="max-height:30px">](https://amicidelticino.ch)
 
 for sponsoring the development of this feature. Thank you!
