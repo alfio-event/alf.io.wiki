@@ -64,14 +64,21 @@ You can create an API Key from your Alf.io instance (1.16+)
                 "accessRestricted": false,
                 "price": 10.0,
                 "startSellingDate": "2018-08-02T15:24:22",
-                "endSellingDate": "2018-08-12T07:00:00"
+                "endSellingDate": "2018-08-12T07:00:00",
+                "groupLink": {
+                   "groupId": 123
+                   "type":"LIMITED_QUANTITY",
+                   "matchType": "EMAIL_DOMAIN",
+                   "maxAllocation": 2
+                }
             }
         ]
     },
-    extensionSettings: [
+    extensionSettings: [{
         "extensionId": "mailchimp",
-        "key":""
-    ]
+        "key":"listId",
+        "value":"your-list-id"
+    }]
 }
 ```
 ### Params
