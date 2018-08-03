@@ -66,7 +66,7 @@ You can create an API Key from your Alf.io instance (1.16+)
                 "startSellingDate": "2018-08-02T15:24:22",
                 "endSellingDate": "2018-08-12T07:00:00",
                 "groupLink": {
-                   "groupId": 123
+                   "groupId": 123,
                    "type": "LIMITED_QUANTITY",
                    "matchType": "EMAIL_DOMAIN",
                    "maxAllocation": 2
