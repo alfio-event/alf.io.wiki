@@ -25,7 +25,11 @@ You can create an API Key from your Alf.io instance (1.16+)
 
 ## Create Event
 
-### Example Request
+### Request
+
+**POST** `/api/v1/admin/event/create`
+
+#### Sample Body ([Reference](#event-request-json))
 
 ```json
 {
@@ -83,14 +87,52 @@ You can create an API Key from your Alf.io instance (1.16+)
     }]
 }
 ```
+### Response
+- **HTTP 200** _{slug}_
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+## Update Event
+
+### Request
+**POST** `/api/v1/admin/event/update/{slug}`
+
+#### Sample Body ([Reference](#event-request-json))
+{
+    "title": "NewTitle",
+    "startDate": "2018-08-12T08:01:00"
+}
+
+### Response
+- **HTTP 200** _{slug}_
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+## Delete Event
+**DELETE** `/api/v1/admin/event/{slug}`
+
+### Response
+- **HTTP 200** OK
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
 ## JSON Reference
+
+### Event Request
 
 | Name  | Description  | Mandatory  | Default Value  |
 |---|---|---|---|
 | title  |  The event name | * | - |
 | slug  | Short name, used in URLs  |   |  auto-generated |
 | description  | Array of i18n, Markdown-formatted descriptions  | *  |   |
-| description  | Array of i18n, Markdown-formatted descriptions  | *  |   |
+| description.lang  | Language code  | *  |   |
+| description.body  | Localized, Markdown formatted, text  | *  |   |
+| location  | Event Location  | *  |   |
+| location.fullAddress  | Location address  | *  |   |
+| location.coordinate  | geolocation data: latitude and longitude  | *  |   |
+| timezone  | time zone identifier (e.g. Europe/Zurich)  | *  |   |
+| startDate  | start date/time, format: YYYY-MM-DDTHH:mm:SS  | *  |   |
+| endDate  | start date/time, format: YYYY-MM-DDTHH:mm:SS  | *  |   |
 
 ## Credits
 
