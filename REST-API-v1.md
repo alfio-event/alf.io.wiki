@@ -4,8 +4,9 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 
 * [Authentication](#authentication)
 * [Create Event](#create-event)
+* [Update Event](#update-event)
+* [Delete Event](#delete-event)
 * [JSON Reference](#json-reference)
-
 * [Credits](#credits)
 
 
@@ -88,7 +89,7 @@ You can create an API Key from your Alf.io instance (1.16+)
 }
 ```
 ### Response
-- **HTTP 200** _{slug}_
+- **HTTP 200** _{slug}_ - the given slug or a new, auto-generated one
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
@@ -98,11 +99,12 @@ You can create an API Key from your Alf.io instance (1.16+)
 **POST** `/api/v1/admin/event/update/{slug}`
 
 #### Sample Body ([Reference](#event-request-json))
+```json
 {
     "title": "NewTitle",
     "startDate": "2018-08-12T08:01:00"
 }
-
+```
 ### Response
 - **HTTP 200** _{slug}_
 - **HTTP 400** Error descriptor
@@ -115,6 +117,10 @@ You can create an API Key from your Alf.io instance (1.16+)
 - **HTTP 200** OK
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
+
+
+***
+
 
 ## JSON Reference
 
