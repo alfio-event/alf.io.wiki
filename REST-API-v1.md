@@ -136,7 +136,7 @@ You can create an API Key from your Alf.io instance (1.16+)
 | location  | Event Location  | *  |
 | location.fullAddress  | Location address  | *  |
 | location.coordinate  | geolocation data: latitude and longitude  | *  |
-| timezone  | time zone identifier (e.g. Europe/Zurich)  | *  |
+| timezone  | time zone identifier (e.g. Europe/Zurich, see [List of tz database time zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones))  | *  |
 | startDate  | start date/time, format: YYYY-MM-DDTHH:mm:SS  | *  |
 | endDate  | start date/time, format: YYYY-MM-DDTHH:mm:SS  | *  |
 | websiteUrl  | The URL of the event website (can be a dedicated page, or a generic website)  | *  |
