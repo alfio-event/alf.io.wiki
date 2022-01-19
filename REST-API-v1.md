@@ -6,6 +6,7 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 * [Create Event](#create-event)
 * [Update Event](#update-event)
 * [Delete Event](#delete-event)
+* [Create Reservation](#create-reservation)
 * [JSON Reference](#json-reference)
 * [Credits](#credits)
 
@@ -120,6 +121,61 @@ You can create an API Key from your Alf.io instance (1.16+)
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
+## Create Reservation
+
+**POST** `/api/v1/admin/event/{slug}/reservation`
+
+#### Sample Body ([Reference](#create-reservation-request))
+```json
+{
+  "tickets": [
+    {
+      "ticketCategoryId": 53,
+      "quantity": "1",
+      "metadata": [{
+        "attributeForTicket1": "value"
+      }]
+    },
+    {
+      "ticketCategoryId": 56,
+      "quantity": "2",
+      "metadata": [{
+        "attributeForTicket1": "value1"
+      }, {
+        "attributeForTicket2": "value2"
+      }]
+    }
+  ],
+  "additionalServices": [
+    {
+      "additionalServiceId": 1,
+      "quantity": 1
+    }
+  ],
+  "promoCode": null,
+  "user": {
+    "username": "test@example.org",
+    "firstName": "Test",
+    "lastName": "McTest",
+    "email": "test@example.org",
+    "id": "external-id"
+  }
+}
+```
+
+### Response
+- **HTTP 201** 
+  ```json
+  {
+    "success": true,
+    "id": "reservation-id",
+    "href": "public-url-for-reservation",
+    "errors": null
+  }
+  ```
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
 
 ***
 
@@ -170,10 +226,30 @@ You can create an API Key from your Alf.io instance (1.16+)
 | extensionSettings.key  | extension setting key | * |
 | extensionSettings.value  | extension setting value | * |
 
+### Create Reservation Request
+
+| Name  | Description  | Mandatory  |
+|---|---|---|
+| reservation  |  Tickets to reserve | * |
+| reservation.*.ticketCategoryId  |  Category ID | * |
+| reservation.*.quantity  |  number of tickets for the given category ID | * |
+| additionalService  |  additional items to reserve |  |
+| additionalService.*.additionalServiceId  |  additional service ID  | * |
+| additionalService.*.quantity  |  number of additional services items | * |
+| promoCode  |  promoCode to apply |  |
+| user  |  authenticated user who is performing the reservation |  |
+| user.username  |  username. Depending on the Authentication system in use, can be the user email | * |
+| user.firstName  |  First name | * |
+| user.lastName  |  Last name | * |
+| user.email  |  Email | * |
+| id  |  External ID, this attribute is currently ignored |  |
+
 ## Credits
 
 We would like to thank 
 
-[<img src="https://www.amicidelticino.ch/assets/adt/images/amicidelticino-logo.png" height="50" width="113">](https://amicidelticino.ch)
+[<img src="https://alf.io/img/logos/amicidelticino-logo.png" height="50" width="113">](https://amicidelticino.ch)
+
+[<img alt="Starplane" src="https://alf.io/img/logos/starplane.png" width="120">](https://www.starplane.it/)
 
 for sponsoring the development of this feature. Thank you!
