@@ -33,7 +33,7 @@ You can create an API Key from your Alf.io instance (1.16+)
 
 **POST** `/api/v1/admin/event/create`
 
-#### Sample Body ([Reference](#event-request-json))
+#### Sample Body ([Reference](#event-request))
 
 ```json
 {
