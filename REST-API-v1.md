@@ -3,12 +3,27 @@
 While we're working on exposing all Alf.io functionalities through APIs (this will happen in v2) we decided to develop a very simple API for creating / updating / deleting and retrieving event statistics.
 
 * [Authentication](#authentication)
+
+
+[Organization-level APIs](#organization-level-apis)
+
 * [Create Event](#create-event)
 * [Update Event](#update-event)
 * [Delete Event](#delete-event)
 * [Create Reservation](#create-reservation)
 * [JSON Reference](#json-reference)
-* [Credits](#credits)
+
+[System-level APIs](#system-level-apis)
+
+* [List Organizations](#list-organizations)
+* [Get Organization](#get-organization)
+* [Create Organization](#create-organization)
+* [Update Organization](#update-organization)
+* [Delete Organization](#delete-organization)
+* [Create API Key for Organization](#create-api-key-for-organization)
+
+
+[Credits](#credits)
 
 
 ## Authentication
@@ -39,8 +54,6 @@ You can create an organization-level API Key from your Alf.io instance. Select "
 Only the "admin" user can view and rotate the System API Key. Select "API Key" from the top menu. You'll see 
 
 ![Create System API Key](https://user-images.githubusercontent.com/3385346/171890706-2edb8093-fe95-4835-bc65-8fb73b3052f0.png)
-
-# System-level APIs
 
 # Organization-level APIs
 
@@ -195,10 +208,6 @@ in order to consume this APIs you must generate a [Organization-level API Key](#
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
-
-***
-
-
 ## JSON Reference
 
 ### Event Request
@@ -245,6 +254,7 @@ in order to consume this APIs you must generate a [Organization-level API Key](#
 | extensionSettings.key  | extension setting key | * |
 | extensionSettings.value  | extension setting value | * |
 
+
 ### Create Reservation Request
 
 | Name  | Description  | Mandatory  |
@@ -263,7 +273,88 @@ in order to consume this APIs you must generate a [Organization-level API Key](#
 | user.email  |  Email | * |
 | id  |  External ID, this attribute is currently ignored |  |
 
-## Credits
+# System-level APIs
+
+## List Organizations
+
+**GET** `/api/v1/admin/system/organization/list`
+
+### Response
+- **HTTP 200** Array<[Organization](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/user/Organization.java)>
+- **HTTP 500** Error descriptor
+
+## Get Organization
+
+**GET** `/api/v1/admin/system/organization/{id}`
+
+### Response
+- **HTTP 200** [Organization](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/user/Organization.java)
+- **HTTP 404** Organization ID not found
+- **HTTP 500** Error descriptor
+
+## Create Organization
+
+### Request
+
+**POST** `/api/v1/admin/system/organization/create`
+
+#### Sample Body ([OrganizationModification](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/modification/OrganizationModification.java))
+```json
+{
+    "name": "New Organization",
+    "email": "info@example.org",
+    "description": "mandatory description"
+}
+```
+### Response
+- **HTTP 200** [Organization](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/user/Organization.java)
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+
+## Update Organization
+
+### Request
+
+**POST** `/api/v1/admin/system/organization/{id}`
+
+#### Sample Body ([OrganizationModification](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/modification/OrganizationModification.java))
+```json
+{
+    "id": 1,
+    "name": "New Name",
+    "email": "info@example.org",
+    "description": "mandatory description"
+}
+```
+### Response
+- **HTTP 200** [Organization](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/user/Organization.java)
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+## Delete Organization
+
+**DELETE** `/api/v1/admin/system/organization/{id}`
+
+> **Warning**
+> This will delete all Events, Subscriptions, Reservations owned by the Organization you're deleting
+
+### Response
+- **HTTP 200** OK
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+## Create API Key for Organization
+
+**PUT** `/api/v1/admin/system/organization/{id}/api-key`
+
+### Response
+- **HTTP 200** OrganizationApiKey `{ "organizationId": 123, "apiKey": "abcd" }`
+- **HTTP 500** Error descriptor
+
+***
+
+# Credits
 
 We would like to thank 
 
