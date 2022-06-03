@@ -13,7 +13,7 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 
 ## Authentication
 
-You must specify an API Client ApiKey in order to call the APIs:
+You must specify an API Client ApiKey in order to call the APIs. 
 
 ```
 curl -X POST  http://localhost:8080/api/v1/admin/event/create \
@@ -22,10 +22,29 @@ curl -X POST  http://localhost:8080/api/v1/admin/event/create \
 -d "REQUEST_BODY_JSON (see below)"
 ```
 
-You can create an API Key from your Alf.io instance (1.16+)
+
+ApiKey can be:
+
+- A system API Key for system-level requests (i.e. create a new organization)
+- An organization-level API Key for creating events and creating reservations
+
+### Organization-level requests
+
+You can create an organization-level API Key from your Alf.io instance. Select "API Key" from the top menu and then fill in the details.
 
 ![Create API Key](https://i.imgur.com/v39bhOY.png)
 
+### System-level requests
+
+Only the "admin" user can view and rotate the System API Key. Select "API Key" from the top menu. You'll see 
+
+![Create System API Key](https://user-images.githubusercontent.com/3385346/171890706-2edb8093-fe95-4835-bc65-8fb73b3052f0.png)
+
+# System-level APIs
+
+# Organization-level APIs
+
+in order to consume this APIs you must generate a [Organization-level API Key](#organization-level-requests)
 
 ## Create Event
 
