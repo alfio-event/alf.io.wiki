@@ -7,6 +7,8 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 
 * [Create Event](#create-event)
 * [Update Event](#update-event)
+* [List Subscriptions linked to Event](#list-subscriptions-linked-to-event)
+* [Link Subscriptions to Event](#link-subscriptions-to-event)
 * [Delete Event](#delete-event)
 * [Create Reservation](#create-reservation)
 * [JSON Reference](#json-reference)
@@ -143,7 +145,39 @@ in order to consume this APIs you must generate a [Organization-level API Key](#
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
+
+## List Subscriptions linked to Event
+
+### Request
+
+**GET** `/api/v1/admin/event/{slug}/subscriptions`
+
+### Response
+- **HTTP 200** List of [linked subscriptions](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/api/v1/admin/LinkedSubscriptions.java)
+- **HTTP 404** Event not found
+
+## Link Subscriptions to Event
+
+### Request
+
+**PUT** `/api/v1/admin/event/{slug}/subscriptions`
+
+#### Sample Body
+
+```json
+[
+  "33bd5a7b-5bbf-4040-818b-c7e4c7490312"
+]
+```
+
+### Response
+- **HTTP 200** List of [linked subscriptions](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/api/v1/admin/LinkedSubscriptions.java)
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
 ## Delete Event
+
+### Request
 **DELETE** `/api/v1/admin/event/{slug}`
 
 ### Response
