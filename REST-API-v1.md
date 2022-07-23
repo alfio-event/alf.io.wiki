@@ -3,17 +3,32 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 * [Authentication](#authentication)
 
 
-[Organization-level APIs](#organization-level-apis)
+## [Organization-level APIs](#organization-level-apis)
 
-* [Create Event](#create-event)
-* [Update Event](#update-event)
+**Event**
+
+* [Create](#create-event)
+* [Update](#update-event)
 * [List Subscriptions linked to Event](#list-subscriptions-linked-to-event)
 * [Link Subscriptions to Event](#link-subscriptions-to-event)
-* [Delete Event](#delete-event)
-* [Create Reservation](#create-reservation)
+* [Generate tickets for subscribers](#generate-tickets-for-subscribers)
+* [Delete](#delete-event)
 * [JSON Reference](#json-reference)
 
-[System-level APIs](#system-level-apis)
+**Reservation**
+
+* [Create Reservation](#create-reservation)
+
+**Subscription Descriptor**
+
+* [Create](#create-subscription-descriptor)
+* [Update](#update-subscription-descriptor)
+* [Get](#get-subscription-descriptor)
+* [Update Linked Events](#update-linked-events)
+* [Get Linked Events](#get-linked-events)
+* [Deactivate](#deactivate-subscription-descriptor)
+
+## [System-level APIs](#system-level-apis)
 
 * [List Organizations](#list-organizations)
 * [Get Organization](#get-organization)
@@ -23,7 +38,7 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 * [Create API Key for Organization](#create-api-key-for-organization)
 
 
-[Credits](#credits)
+## [Credits](#credits)
 
 
 ## Authentication
@@ -175,6 +190,26 @@ in order to consume this APIs you must generate a [Organization-level API Key](#
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
+
+## Generate tickets for subscribers
+
+Triggers ticket generation for subscription holders linked to a given event
+
+### Request
+
+**POST** `/api/v1/admin/event/{slug}/generate-subscribers-tickets`
+
+#### Sample Body
+
+```json
+{}
+```
+
+### Response
+- **HTTP 200** `true` if generation job has been scheduled
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
 ## Delete Event
 
 ### Request
@@ -238,6 +273,159 @@ in order to consume this APIs you must generate a [Organization-level API Key](#
   }
   ```
 - **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+
+## Create Subscription Descriptor
+
+### Request
+
+**POST** `/api/v1/admin/subscription/create`
+
+#### Sample Body ([SubscriptionDescriptorModificationRequest](https://github.com/alfio-event/alf.io/blob/2.0-M4-maintenance/src/main/java/alfio/model/api/v1/admin/SubscriptionDescriptorModificationRequest.java))
+
+```json
+{
+  "usageType": "ONCE_PER_EVENT",
+  "termType": "standard",
+  "term": {
+    "timeUnit": "MONTHS",
+    "units": 1
+  },
+  "title": [
+    {
+      "lang": "en",
+      "body": "this is the title"
+    }
+  ],
+  "description": [
+    {
+      "lang": "en",
+      "body": "this is the description"
+    }
+  ],
+  "onSaleFrom": "2022-07-23T12:00:18.22831",
+  "onSaleTo": "2022-12-23T12:00:18.22831",
+  "price": "10.00",
+  "taxPercentage": "7.7",
+  "taxPolicy": "INCLUDED",
+  "currencyCode": "CHF",
+  "imageUrl": "https://alf.io/img/tutorials/check-in-app/003.png",
+  "termsAndConditionsUrl": "https://alf.io",
+  "privacyPolicyUrl": "https://alf.io",
+  "timezone": "Europe/Zurich",
+  "supportsTicketsGeneration": false,
+  "paymentMethods": [
+    "STRIPE"
+  ],
+  "isPublic": true
+}
+```
+### Response
+- **HTTP 200** _{ID}_ - the subscription descriptor auto-generated ID (UUID)
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+## Update Subscription Descriptor
+
+### Request
+**POST** `/api/v1/admin/subscription/{id}/update`
+
+#### Sample Body ([SubscriptionDescriptorModificationRequest](https://github.com/alfio-event/alf.io/blob/2.0-M4-maintenance/src/main/java/alfio/model/api/v1/admin/SubscriptionDescriptorModificationRequest.java))
+
+```json
+{
+  "usageType": "ONCE_PER_EVENT",
+  "termType": "standard",
+  "term": {
+    "timeUnit": "MONTHS",
+    "units": 1
+  },
+  "title": [
+    {
+      "lang": "en",
+      "body": "this is the title"
+    }
+  ],
+  "description": [
+    {
+      "lang": "en",
+      "body": "this is the description"
+    }
+  ],
+  "onSaleFrom": "2022-07-23T12:00:18.22831",
+  "onSaleTo": "2022-12-23T12:00:18.22831",
+  "price": "10.00",
+  "taxPercentage": "7.7",
+  "taxPolicy": "INCLUDED",
+  "currencyCode": "CHF",
+  "imageUrl": "https://alf.io/img/tutorials/check-in-app/003.png",
+  "termsAndConditionsUrl": "https://alf.io",
+  "privacyPolicyUrl": "https://alf.io",
+  "timezone": "Europe/Zurich",
+  "supportsTicketsGeneration": false,
+  "paymentMethods": [
+    "STRIPE"
+  ],
+  "isPublic": true
+}
+```
+
+### Response
+- **HTTP 200** _{ID}_
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+
+## Get Subscription Descriptor
+
+**GET** `/api/v1/admin/subscription/{id}`
+
+### Response
+- **HTTP 200** [SubscriptionDescriptorWithStatistics](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/subscription/SubscriptionDescriptorWithStatistics.java)
+- **HTTP 404** Not found
+- **HTTP 500** Error descriptor
+
+## Get Linked Events
+
+Returns events linked with a given Subscription Descriptor
+
+**GET** `/api/v1/admin/subscription/{id}/events`
+
+### Response
+- **HTTP 200** Array of Event Slugs
+- **HTTP 404** Not found
+- **HTTP 500** Error descriptor
+
+## Update Linked Events
+
+Updates linked Events for a given Subscription Descriptor
+
+### Request
+**POST** `/api/v1/admin/subscription/{id}/events`
+
+#### Sample Body
+```json
+[
+  "event_1",
+  "event_2"
+]
+```
+### Response
+- **HTTP 200** Array of Event Slugs
+- **HTTP 404** Not found
+- **HTTP 500** Error descriptor
+
+## Deactivate Subscription Descriptor
+
+Deactivates a given Subscription Descriptor. This will prevent people from using purchased subscriptions and from purchasing new ones of the same kind.
+
+### Request
+**DELETE** `/api/v1/admin/subscription/{id}/deactivate`
+
+### Response
+- **HTTP 200** Subscription Descriptor has been deactivated
+- **HTTP 404** Not found
 - **HTTP 500** Error descriptor
 
 ## JSON Reference
