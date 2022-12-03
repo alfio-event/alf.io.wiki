@@ -258,6 +258,9 @@ Triggers ticket generation for subscription holders linked to a given event
     "lastName": "McTest",
     "email": "test@example.org",
     "id": "external-id"
+  },
+  "configuration": {
+     "hideContactData": false
   }
 }
 ```
