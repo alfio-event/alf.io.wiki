@@ -494,7 +494,9 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 | user.firstName  |  First name | * |
 | user.lastName  |  Last name | * |
 | user.email  |  Email | * |
-| id  |  External ID, this attribute is currently ignored |  |
+| user.id  |  External ID, this attribute is currently ignored |  |
+| configuration  |  reservation process configuration |  |
+| configuration.hideContactData  |  whether to hide the "contact data" section. Useful if user was specified |  |
 
 # System-level APIs
 
