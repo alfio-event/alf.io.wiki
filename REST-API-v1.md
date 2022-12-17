@@ -231,17 +231,32 @@ Triggers ticket generation for subscription holders linked to a given event
     {
       "ticketCategoryId": 53,
       "quantity": "1",
-      "metadata": [{
-        "attributeForTicket1": "value"
+      "attendees": [{
+        "firstName": "Test",
+        "lastName": "McTest",
+        "email": "email@example.org",
+        "metadata": {
+          "attributeForTicket1": "value"
+        }
       }]
     },
     {
       "ticketCategoryId": 56,
       "quantity": "2",
-      "metadata": [{
-        "attributeForTicket1": "value1"
-      }, {
-        "attributeForTicket2": "value2"
+      "attendees": [{
+        "firstName": "John",
+        "lastName": "Doe",
+        "email": "john@example.org",
+        "metadata": {
+          "attributeForTicket1": "value1"
+        }
+      },{
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "email": "jane@example.org",
+        "metadata": {
+          "attributeForTicket2": "value2"
+        }
       }]
     }
   ],
@@ -482,12 +497,13 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 
 | Name  | Description  | Mandatory  |
 |---|---|---|
-| reservation  |  Tickets to reserve | * |
-| reservation.*.ticketCategoryId  |  Category ID | * |
-| reservation.*.quantity  |  number of tickets for the given category ID | * |
-| additionalService  |  additional items to reserve |  |
-| additionalService.*.additionalServiceId  |  additional service ID  | * |
-| additionalService.*.quantity  |  number of additional services items | * |
+| tickets  |  Tickets to reserve | * |
+| tickets.*.ticketCategoryId  |  Category ID | * |
+| tickets.*.quantity  |  number of tickets for the given category ID | * |
+| tickets.*.attendees  |  Attendees for this category |  |
+| additionalServices  |  additional items to reserve |  |
+| additionalServices.*.additionalServiceId  |  additional service ID  | * |
+| additionalServices.*.quantity  |  number of additional services items | * |
 | promoCode  |  promoCode to apply |  |
 | user  |  authenticated user who is performing the reservation |  |
 | user.username  |  username. Depending on the Authentication system in use, can be the user email | * |
