@@ -12,12 +12,14 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 * [List Subscriptions linked to Event](#list-subscriptions-linked-to-event)
 * [Link Subscriptions to Event](#link-subscriptions-to-event)
 * [Generate tickets for subscribers](#generate-tickets-for-subscribers)
+* [Check-in log](#check-in-log)
 * [Delete](#delete-event)
 * [JSON Reference](#json-reference)
 
 **Reservation**
 
-* [Create Reservation](#create-reservation)
+* [Create Ticket Reservation](#create-ticket-reservation)
+* [Create Subscription Reservation](#create-subscription-reservation)
 
 **Subscription Descriptor**
 
@@ -210,6 +212,20 @@ Triggers ticket generation for subscription holders linked to a given event
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
+
+## Check-in log
+
+Returns the check-in log for a given Event
+
+### Request
+
+**GET** `/api/v1/admin/event/{slug}/check-in-log`
+
+### Response
+- **HTTP 200** List of [CheckInLogEntry](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/api/v1/admin/CheckInLogEntry.java)
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
 ## Delete Event
 
 ### Request
@@ -220,11 +236,11 @@ Triggers ticket generation for subscription holders linked to a given event
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
-## Create Reservation
+## Create Ticket Reservation
 
 **POST** `/api/v1/admin/event/{slug}/reservation`
 
-#### Sample Body ([Reference](#create-reservation-request))
+#### Sample Body ([Reference](#create-ticket-reservation-request))
 ```json
 {
   "tickets": [
@@ -278,6 +294,44 @@ Triggers ticket generation for subscription holders linked to a given event
      "hideContactData": false
   }
 }
+```
+
+### Response
+- **HTTP 201** 
+  ```json
+  {
+    "success": true,
+    "id": "reservation-id",
+    "href": "public-url-for-reservation",
+    "errors": null
+  }
+  ```
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+
+## Create Subscription Reservation
+
+**POST** `/api/v1/admin/subscription/{subscriptionDescriptorId}/reservation`
+
+#### Sample Body ([Reference](#create-reservation-request))
+```json
+{
+  "metadata": {
+    "key1": "value1"
+  },
+  "user": {
+    "username": "email@example.org",
+    "firstName": "Test",
+    "lastName": "McTest",
+    "email": "email@example.org"
+  },
+  "configuration": {
+    "hideContactData": true
+  },
+  "language": "it"
+}
+
 ```
 
 ### Response
@@ -493,7 +547,7 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 | extensionSettings.value  | extension setting value | * |
 
 
-### Create Reservation Request
+### Create Ticket Reservation Request
 
 | Name  | Description  | Mandatory  |
 |---|---|---|
@@ -505,6 +559,23 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 | additionalServices.*.additionalServiceId  |  additional service ID  | * |
 | additionalServices.*.quantity  |  number of additional services items | * |
 | promoCode  |  promoCode to apply |  |
+| user  |  authenticated user who is performing the reservation |  |
+| user.username  |  username. Depending on the Authentication system in use, can be the user email | * |
+| user.firstName  |  First name | * |
+| user.lastName  |  Last name | * |
+| user.email  |  Email | * |
+| user.id  |  External ID, this attribute is currently ignored |  |
+| subscriptionId | Subscription code to apply | |
+| configuration  |  reservation process configuration |  |
+| configuration.hideContactData  |  whether to hide the "contact data" section. Useful if user was specified |  |
+
+
+### Create Subscription Reservation Request
+
+| Name  | Description  | Mandatory  |
+|---|---|---|
+| metadata  |  key/value map of custom properties that will be linked to the generated subscription |  |
+| language  |  IETF BCP 47 language tag |  |
 | user  |  authenticated user who is performing the reservation |  |
 | user.username  |  username. Depending on the Authentication system in use, can be the user email | * |
 | user.firstName  |  First name | * |
