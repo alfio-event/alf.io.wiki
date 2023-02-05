@@ -529,6 +529,7 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 | tickets.taxIncludedInPrice  | Whether the prices are already VAT/GST inclusive  | if freeOfCharge is false |
 | tickets.paymentMethods  | Allowed [Payment methods](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/transaction/PaymentProxy.java#L26)  | if freeOfCharge is false |
 | tickets.categories  | Available ticket categories | * |
+| tickets.categories[n].id  | Category ID, as returned by the /stats endpoint. Make sure to specify it on update |  |
 | tickets.categories[n].name  | Name | * |
 | tickets.categories[n].description  | i18n Localized descriptions |  |
 | tickets.categories[n].maxTickets  | Maximum tickets to allocate for this category |  |
