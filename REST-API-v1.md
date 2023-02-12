@@ -585,6 +585,8 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 | user.id  |  External ID, this attribute is currently ignored |  |
 | configuration  |  reservation process configuration |  |
 | configuration.hideContactData  |  whether to hide the "contact data" section. Useful if user was specified |  |
+| subscriptionConfiguration | subscription-specific configurations | |
+| subscriptionConfiguration.displayPin | display PIN on confirmation page and PDF (default `true`) | |
 
 # System-level APIs
 
