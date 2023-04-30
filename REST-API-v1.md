@@ -569,6 +569,8 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 | subscriptionId | Subscription code to apply | |
 | configuration  |  reservation process configuration |  |
 | configuration.hideContactData  |  whether to hide the "contact data" section. Useful if user was specified |  |
+| configuration.hideConfirmationButtons  |  hide buttons on confirmation page (buy other tickets, back to organizer).  |  |
+| configuration.lockEmailEdit  |  Do not edit email address for attendee. Only if you provided attendees.*.email |  |
 
 
 ### Create Subscription Reservation Request
