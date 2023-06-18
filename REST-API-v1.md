@@ -5,6 +5,11 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 
 ## [Organization-level APIs](#organization-level-apis)
 
+**Configuration**
+
+* [Set for organization](#set-configuration-for-organization)
+* [Set for event](#set-configuration-for-event)
+
 **Event**
 
 * [Create](#create-event)
@@ -75,6 +80,40 @@ Only the "admin" user can view and rotate the System API Key. Select "API Key" f
 # Organization-level APIs
 
 in order to consume this APIs you must generate a [Organization-level API Key](#organization-level-requests)
+
+## Set configuration for Organization
+
+### Request
+
+**PUT** `/api/v1/admin/configuration/organization/{organizationId}`
+#### Sample Body
+
+```json
+{
+  "USE_INVOICE_NUMBER_AS_ID": "true",
+  "VAT_NUMBER_IS_REQUIRED": "true",
+  "ENABLE_ITALY_E_INVOICING": "true",
+  "GENERATE_ONLY_INVOICE": "true",
+  "ITALY_E_INVOICING_SEND_PROFORMA": "true"
+}
+```
+
+## Set configuration for Event
+
+### Request
+
+**PUT** `/api/v1/admin/configuration/organization/{organizationId}/event/{slug}`
+#### Sample Body
+
+```json
+{
+  "USE_INVOICE_NUMBER_AS_ID": "true",
+  "VAT_NUMBER_IS_REQUIRED": "true",
+  "ENABLE_ITALY_E_INVOICING": "true",
+  "GENERATE_ONLY_INVOICE": "true",
+  "ITALY_E_INVOICING_SEND_PROFORMA": "true"
+}
+```
 
 ## Create Event
 
