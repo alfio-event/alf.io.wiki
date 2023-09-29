@@ -724,6 +724,21 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 
 **PUT** `/api/v1/admin/system/organization/{id}/api-key`
 
+#### Sample Body (optional)
+```
+{
+  "type": "SUPERVISOR",
+  "description": "API Key Description"
+}
+```
+
+`type` must be one of
+- `API_CLIENT`
+- `SUPERVISOR`
+- `SPONSOR`
+- `OPERATOR`
+
+
 ### Response
 - **HTTP 200** OrganizationApiKey `{ "organizationId": 123, "apiKey": "abcd" }`
 - **HTTP 500** Error descriptor
