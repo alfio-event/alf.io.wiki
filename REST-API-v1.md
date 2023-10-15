@@ -44,6 +44,7 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 * [Update Organization](#update-organization)
 * [Delete Organization](#delete-organization)
 * [Create API Key for Organization](#create-api-key-for-organization)
+* [Delete API Key](#delete-api-key)
 
 
 ## [Credits](#credits)
@@ -741,6 +742,14 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 
 ### Response
 - **HTTP 200** OrganizationApiKey `{ "organizationId": 123, "apiKey": "abcd" }`
+- **HTTP 500** Error descriptor
+
+## Delete API Key
+
+**DELETE** `/api/v1/admin/system/organization/{id}/api-key/{apiKey}`
+
+### Response
+- **HTTP 200**
 - **HTTP 500** Error descriptor
 
 ***
