@@ -26,6 +26,7 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 
 * [Create Ticket Reservation](#create-ticket-reservation)
 * [Create Subscription Reservation](#create-subscription-reservation)
+* [Confirm Reservation](#confirm-reservation)
 
 **Subscription Descriptor**
 
@@ -407,6 +408,44 @@ Returns the check-in log for a given Event
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
+### Confirm Reservation
+
+**PUT** `/api/v1/admin/reservation/{id}/confirm`
+
+#### Sample Body ([Reference](#confirm-reservation-request))
+```json
+{
+  "transaction": {
+    "id": "123456789",
+    "paymentProvider": "ON_SITE",
+    "timestamp": "2023-10-22T17:00:00",
+    "paidAmount": "120.00",
+    "notes": "test notes"
+  },
+  "notification": {
+    "attendees": true,
+    "customer": true
+  }
+}
+```
+
+### Response
+
+- **HTTP 200** 
+  ```json
+  {
+    "holders": [
+      {
+        "id": "6ccd858f-d391-4558-9ad0-e39fc9683f49",
+        "firstName": "Test",
+        "lastName": "McTest",
+        "email": "email@example.org"
+      }
+    ]
+  }
+  ```
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
 
 ## Create Subscription Descriptor
 
@@ -649,6 +688,21 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 | configuration.hideContactData  |  whether to hide the "contact data" section. Useful if user was specified |  |
 | subscriptionConfiguration | subscription-specific configurations | |
 | subscriptionConfiguration.displayPin | display PIN on confirmation page and PDF (default `true`) | |
+
+### Confirm Reservation Request
+
+| Name  | Description  | Mandatory  |
+|---|---|---|
+| transaction  |  Transaction details | * |
+| transaction.id  |  Transaction identifier | * |
+| transaction.paymentProvider  |  PaymentProvider used. If in doubt, use 'ADMIN' | * |
+| transaction.timestamp  |  timestamp of the transaction | * |
+| transaction.paidAmount  |  amount paid from attendee |  |
+| transaction.notes  |  notes  |  |
+| notification  |  notification settings | * |
+| notification.attendees  |  notify attendees (ticket/subscription holders) |  |
+| notification.customer  |  notify customer |  |
+
 
 # System-level APIs
 
