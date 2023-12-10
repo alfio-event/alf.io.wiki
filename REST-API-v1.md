@@ -27,6 +27,8 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 * [Create Ticket Reservation](#create-ticket-reservation)
 * [Create Subscription Reservation](#create-subscription-reservation)
 * [Confirm Reservation](#confirm-reservation)
+* [Remove Ticket](#remove-ticket)
+* [Cancel Subscription](#cancel-subscription)
 
 **Subscription Descriptor**
 
@@ -444,6 +446,32 @@ Returns the check-in log for a given Event
     ]
   }
   ```
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+### Remove Ticket
+
+Removes a ticket from a reservation. After being removed, the ticket will not be valid anymore.
+
+**DELETE** `/api/v1/admin/event/{slug}/reservation/delete-ticket/{UUID}`
+
+### Response
+
+- **HTTP 200** OK
+- **HTTP 404** Event not found or Ticket not found
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+### Cancel Subscription
+
+Cancels a subscription and removes it from a reservation. After being removed, the subscription will not be valid anymore.
+
+**DELETE** `/api/v1/admin/subscription/{descriptorId}/reservation/delete-subscription/{subscriptionId}`
+
+### Response
+
+- **HTTP 200** OK
+- **HTTP 404** Subscription Descriptor not found or Subscription not found
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
