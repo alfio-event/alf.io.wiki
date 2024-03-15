@@ -50,7 +50,7 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 * [Delete API Key](#delete-api-key)
 
 
-## [Credits](#credits)
+## [Credits](#credits-1)
 
 
 ## Authentication
