@@ -26,9 +26,11 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 
 * [Create Ticket Reservation](#create-ticket-reservation)
 * [Create Subscription Reservation](#create-subscription-reservation)
+* [Get Reservation Detail](#get-reservation-detail)
 * [Confirm Reservation](#confirm-reservation)
 * [Remove Ticket](#remove-ticket)
 * [Cancel Subscription](#cancel-subscription)
+
 
 **Subscription Descriptor**
 
@@ -405,6 +407,44 @@ Returns the check-in log for a given Event
     "id": "reservation-id",
     "href": "public-url-for-reservation",
     "errors": null
+  }
+  ```
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
+## Get Reservation Detail
+
+- **GET** `/api/v1/admin/event/{slug}/reservation/{reservationId}`
+- **GET** `/api/v1/admin/subscription/{subscriptionDescriptorId}/reservation/{reservationId}`
+
+
+### Response
+- **HTTP 200** see [ReservationDetail](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/api/v1/admin/ReservationDetail.java)
+  ```json
+  {
+    "id": "abcd",
+    "user": {
+      "firstName": "Test",
+      "lastName": "McTest",
+      "email": "email@example.org"
+    },
+    "tickets": [
+      {
+        "ticketCategoryId": 53,
+        "quantity": "1",
+        "attendees": [{
+          "firstName": "Test",
+          "lastName": "McTest",
+          "email": "email@example.org",
+          "metadata": {
+            "attributeForTicket1": "value"
+          },
+          "additional": {
+            "key": ["value"]
+          }
+        }]
+      }
+    ]
   }
   ```
 - **HTTP 400** Error descriptor
