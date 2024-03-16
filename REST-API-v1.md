@@ -452,7 +452,7 @@ Returns the check-in log for a given Event
 
 ### Subscription Reservation
 
-**GET** `/api/v1/admin/subscription/{subscriptionDescriptorId}/reservation/{reservationId}`
+**GET** `/api/v1/admin/subscription/{descriptorId}/reservation/{reservationId}`
 
 ### Response
 - **HTTP 200** see [ReservationDetail](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/api/v1/admin/ReservationDetail.java)
