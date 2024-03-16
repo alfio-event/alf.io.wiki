@@ -414,9 +414,9 @@ Returns the check-in log for a given Event
 
 ## Get Reservation Detail
 
-- **GET** `/api/v1/admin/event/{slug}/reservation/{reservationId}`
-- **GET** `/api/v1/admin/subscription/{subscriptionDescriptorId}/reservation/{reservationId}`
+### Ticket Reservation
 
+**GET** `/api/v1/admin/event/{slug}/reservation/{reservationId}`
 
 ### Response
 - **HTTP 200** see [ReservationDetail](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/api/v1/admin/ReservationDetail.java)
@@ -449,6 +449,37 @@ Returns the check-in log for a given Event
   ```
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
+
+### Subscription Reservation
+
+**GET** `/api/v1/admin/subscription/{subscriptionDescriptorId}/reservation/{reservationId}`
+
+### Response
+- **HTTP 200** see [ReservationDetail](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/api/v1/admin/ReservationDetail.java)
+  ```json
+  {
+    "id": "abcd",
+    "user": {
+      "firstName": "Test",
+      "lastName": "McTest",
+      "email": "email@example.org"
+    },
+    "subscriptionOwners": {
+        "firstName": "Test",
+        "lastName": "McTest",
+        "email": "email@example.org",
+        "metadata": {
+          "attributeKey": "value"
+        },
+        "additional": {
+          "key": ["value"]
+        }
+    }
+  }
+  ```
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
 
 ### Confirm Reservation
 
