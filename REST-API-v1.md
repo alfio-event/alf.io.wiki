@@ -377,7 +377,7 @@ Returns the check-in log for a given Event
 
 ## Create Subscription Reservation
 
-**POST** `/api/v1/admin/subscription/{subscriptionDescriptorId}/reservation`
+**POST** `/api/v1/admin/subscription/{descriptorId}/reservation`
 
 #### Sample Body ([Reference](#create-reservation-request))
 ```json
