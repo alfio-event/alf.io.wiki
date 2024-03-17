@@ -423,6 +423,7 @@ Returns the check-in log for a given Event
   ```json
   {
     "id": "abcd",
+    "status": "COMPLETE",
     "user": {
       "firstName": "Test",
       "lastName": "McTest",
@@ -459,6 +460,7 @@ Returns the check-in log for a given Event
   ```json
   {
     "id": "abcd",
+    "status": "COMPLETE",
     "user": {
       "firstName": "Test",
       "lastName": "McTest",
