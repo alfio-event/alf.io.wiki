@@ -483,7 +483,7 @@ Returns the check-in log for a given Event
 - **HTTP 500** Error descriptor
 
 
-### Confirm Reservation
+## Confirm Reservation
 
 **PUT** `/api/v1/admin/reservation/{id}/confirm`
 
