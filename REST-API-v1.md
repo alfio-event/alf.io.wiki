@@ -235,7 +235,7 @@ in order to consume this APIs you must generate a [Organization-level API Key](#
 **GET** `/api/v1/admin/event/{slug}/subscriptions`
 
 ### Response
-- **HTTP 200** List of [linked subscriptions](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/api/v1/admin/LinkedSubscriptions.java)
+- **HTTP 200** Array of [LinkedSubscription](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/api/v1/admin/LinkedSubscription.java)
 - **HTTP 404** Event not found
 
 ## Link Subscriptions to Event
@@ -248,12 +248,15 @@ in order to consume this APIs you must generate a [Organization-level API Key](#
 
 ```json
 [
-  "33bd5a7b-5bbf-4040-818b-c7e4c7490312"
+  {
+    "descriptorId": "33bd5a7b-5bbf-4040-818b-c7e4c7490312",
+    "categories": [ 1, 2 ]
+  }
 ]
 ```
 
 ### Response
-- **HTTP 200** List of [linked subscriptions](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/api/v1/admin/LinkedSubscriptions.java)
+- **HTTP 200** List of [linked subscriptions](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/api/v1/admin/LinkedSubscription.java)
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
@@ -287,7 +290,7 @@ Returns the check-in log for a given Event
 **GET** `/api/v1/admin/event/{slug}/check-in-log`
 
 ### Response
-- **HTTP 200** List of [CheckInLogEntry](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/api/v1/admin/CheckInLogEntry.java)
+- **HTTP 200** List of [CheckInLogEntry](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/api/v1/admin/CheckInLogEntry.java)
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
@@ -654,7 +657,7 @@ Cancels a subscription and removes it from a reservation. After being removed, t
 **GET** `/api/v1/admin/subscription/{id}`
 
 ### Response
-- **HTTP 200** [SubscriptionDescriptorWithStatistics](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/subscription/SubscriptionDescriptorWithStatistics.java)
+- **HTTP 200** [SubscriptionDescriptorWithStatistics](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/subscription/SubscriptionDescriptorWithStatistics.java)
 - **HTTP 404** Not found
 - **HTTP 500** Error descriptor
 
@@ -665,7 +668,7 @@ Returns events linked with a given Subscription Descriptor
 **GET** `/api/v1/admin/subscription/{id}/events`
 
 ### Response
-- **HTTP 200** Array of Event Slugs
+- **HTTP 200** Array of [LinkedEvent](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/api/v1/admin/LinkedEvent.java)
 - **HTTP 404** Not found
 - **HTTP 500** Error descriptor
 
@@ -679,12 +682,17 @@ Updates linked Events for a given Subscription Descriptor
 #### Sample Body
 ```json
 [
-  "event_1",
-  "event_2"
+  {
+    "slug": "event_1"
+  },
+  {
+    "slug": "event_2",
+    "categories": [ 1, 2]
+  }
 ]
 ```
 ### Response
-- **HTTP 200** Array of Event Slugs
+- **HTTP 200** Array of [LinkedEvent](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/api/v1/admin/LinkedEvent.java)
 - **HTTP 404** Not found
 - **HTTP 500** Error descriptor
 
@@ -727,7 +735,7 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 | tickets.currency  | ISO 4217 currency code (e.g. CHF, EUR, USD)  | if freeOfCharge is false |
 | tickets.taxPercentage  | VAT/GST percentage  | if freeOfCharge is false |
 | tickets.taxIncludedInPrice  | Whether the prices are already VAT/GST inclusive  | if freeOfCharge is false |
-| tickets.paymentMethods  | Allowed [Payment methods](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/transaction/PaymentProxy.java#L26)  | if freeOfCharge is false |
+| tickets.paymentMethods  | Allowed [Payment methods](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/transaction/PaymentProxy.java#L26)  | if freeOfCharge is false |
 | tickets.categories  | Available ticket categories | * |
 | tickets.categories[n].id  | Category ID, as returned by the /stats endpoint. Make sure to specify it on update |  |
 | tickets.categories[n].name  | Name | * |
@@ -739,8 +747,8 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 | tickets.categories[n].endSellingDate  | End Selling Date/Time | * |
 | tickets.categories[n].groupLink  | Tickets for this category can only be assigned to people in the given Group |  |
 | tickets.categories[n].groupLink.groupId  | Group ID | * |
-| tickets.categories[n].groupLink.type  | [Link type](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/group/LinkedGroup.java#L29) | * |
-| tickets.categories[n].groupLink.matchType  | [Matching type](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/group/LinkedGroup.java#L44) | * |
+| tickets.categories[n].groupLink.type  | [Link type](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/group/LinkedGroup.java#L29) | * |
+| tickets.categories[n].groupLink.matchType  | [Matching type](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/group/LinkedGroup.java#L44) | * |
 | tickets.categories[n].groupLink.maxAllocation  | max tickets allowed per match | if matchType is "LIMITED_QUANTITY" |
 | extensionSettings  | settings for extensions |  |
 | extensionSettings.extensionId  | the id as defined in the [Repository](https://github.com/alfio-event/alf.io-extensions) | * |
@@ -812,7 +820,7 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 **GET** `/api/v1/admin/system/organization/list`
 
 ### Response
-- **HTTP 200** Array<[Organization](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/user/Organization.java)>
+- **HTTP 200** Array<[Organization](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/user/Organization.java)>
 - **HTTP 500** Error descriptor
 
 ## Get Organization
@@ -820,7 +828,7 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 **GET** `/api/v1/admin/system/organization/{id}`
 
 ### Response
-- **HTTP 200** [Organization](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/user/Organization.java)
+- **HTTP 200** [Organization](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/user/Organization.java)
 - **HTTP 404** Organization ID not found
 - **HTTP 500** Error descriptor
 
@@ -830,7 +838,7 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 
 **POST** `/api/v1/admin/system/organization/create`
 
-#### Sample Body ([OrganizationModification](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/modification/OrganizationModification.java))
+#### Sample Body ([OrganizationModification](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/modification/OrganizationModification.java))
 ```json
 {
     "name": "New Organization",
@@ -839,7 +847,7 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 }
 ```
 ### Response
-- **HTTP 200** [Organization](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/user/Organization.java)
+- **HTTP 200** [Organization](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/user/Organization.java)
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
@@ -850,7 +858,7 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 
 **POST** `/api/v1/admin/system/organization/{id}`
 
-#### Sample Body ([OrganizationModification](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/modification/OrganizationModification.java))
+#### Sample Body ([OrganizationModification](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/modification/OrganizationModification.java))
 ```json
 {
     "id": 1,
@@ -860,7 +868,7 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 }
 ```
 ### Response
-- **HTTP 200** [Organization](https://github.com/alfio-event/alf.io/blob/master/src/main/java/alfio/model/user/Organization.java)
+- **HTTP 200** [Organization](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/user/Organization.java)
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
