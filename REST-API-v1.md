@@ -445,6 +445,12 @@ Returns the check-in log for a given Event
           },
           "additional": {
             "key": ["value"]
+          },
+          "resources": {
+            "ticketPdf": "https://instance-address/ticket-url", // only if reservation status is COMPLETE
+            "ticketQrCode": "https://instance-address/ticket-qrcode-image-url", // only if reservation status is COMPLETE
+            "googleWallet": "https://instance-address/google-wallet-url", // only if google wallet support is enabled
+            "applePass": "https://instance-address/apple-pass-url" // only if apple pass support is enabled
           }
         }]
       }
@@ -787,7 +793,7 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 |---|---|---|
 | metadata  |  key/value map of custom properties that will be linked to the generated subscription |  |
 | language  |  IETF BCP 47 language tag |  |
-| user  |  authenticated user who is performing the reservation |  |
+| user  |  authenticated end user who is performing the reservation |  |
 | user.username  |  username. Depending on the Authentication system in use, can be the user email | * |
 | user.firstName  |  First name | * |
 | user.lastName  |  Last name | * |
