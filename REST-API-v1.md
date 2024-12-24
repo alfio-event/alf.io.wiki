@@ -820,6 +820,15 @@ Deactivates a given Subscription Descriptor. This will prevent people from using
 | notification  |  notification settings | * |
 | notification.attendees  |  notify attendees (ticket/subscription holders) |  |
 | notification.customer  |  notify customer |  |
+| billingData  |  billing data |  |
+| billingData.fullName  |  Full name |  |
+| billingData.company   |  Company name |  |
+| billingData.line1     |  Address line 1 |  |
+| billingData.line2     |  Address line 2 |  |
+| billingData.zip       |  Zip |  |
+| billingData.city      |  City |  |
+| billingData.state     |  state |  |
+| billingData.countryCode  |  ISO 3166 two letter Country Code |  |
 
 
 # System-level APIs
