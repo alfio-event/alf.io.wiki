@@ -509,6 +509,9 @@ Returns the check-in log for a given Event
   "notification": {
     "attendees": true,
     "customer": true
+  },
+  "billingData": {
+    "fullName": "Test McTest FullName"
   }
 }
 ```
