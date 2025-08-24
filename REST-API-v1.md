@@ -19,6 +19,7 @@ While we're working on exposing all Alf.io functionalities through APIs (this wi
 * [Link Subscriptions to Event](#link-subscriptions-to-event)
 * [Generate tickets for subscribers](#generate-tickets-for-subscribers)
 * [Check-in log](#check-in-log)
+* [Get registered attendees](#get-registered-attendees)
 * [Delete](#delete-event)
 * [JSON Reference](#json-reference)
 
@@ -294,6 +295,15 @@ Returns the check-in log for a given Event
 - **HTTP 400** Error descriptor
 - **HTTP 500** Error descriptor
 
+## Get registered attendees
+Returns the list of attendees (i.e. confirmed and assigned tickets) for a given Event.
+
+**GET** `/api/v1/admin/event/{slug}/download-attendees`
+### Response
+- **HTTP 200** List of [AttendeesByCategory](https://github.com/alfio-event/alf.io/blob/main/src/main/java/alfio/model/api/v1/admin/AttendeesByCategory.java)
+- **HTTP 400** Error descriptor
+- **HTTP 500** Error descriptor
+
 ## Delete Event
 
 ### Request
@@ -450,7 +460,8 @@ Returns the check-in log for a given Event
             "ticketPdf": "https://instance-address/ticket-url", // only if reservation status is COMPLETE
             "ticketQrCode": "https://instance-address/ticket-qrcode-image-url", // only if reservation status is COMPLETE
             "googleWallet": "https://instance-address/google-wallet-url", // only if google wallet support is enabled
-            "applePass": "https://instance-address/apple-pass-url" // only if apple pass support is enabled
+            "applePass": "https://instance-address/apple-pass-url", // only if apple pass support is enabled
+            "ready": true // signals if resources are ready to be downloaded. Resources can be downloaded only if the ticket is confirmed and assigned.
           }
         }]
       }
